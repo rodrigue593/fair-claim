@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "fair_claim",
+      "front_man": "fair_claim_assistant",
+      "aliases": [
+        "fair_claim",
+        "fair_claim_assistant"
+      ],
+      "url": "fair_claim"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
