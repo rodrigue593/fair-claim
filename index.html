@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fair Claim — EU travel compensation checker</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="brand">Fair Claim</p>
+    <h1>Late flight or train? Find out what you're owed, then claim it yourself, for free.</h1>
+    <p class="lead">Millions of euros in EU passenger compensation go unclaimed every year, or a claim company keeps a third of it. Fair Claim applies the official rules (EU 261 for flights, EU 2021/782 and SNCF G30 for trains), shows its reasoning, and drafts the claim letter you send yourself.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="grid">
+    <form id="flight-form" class="card" aria-labelledby="flight-h">
+      <h2 id="flight-h">✈️ Flight</h2>
+      <div class="row">
+        <label>From <select id="f-from" required></select></label>
+        <label>To <select id="f-to" required></select></label>
+      </div>
+      <label>What happened
+        <select id="f-disruption">
+          <option value="delay">Arrived late</option>
+          <option value="cancellation">Cancelled</option>
+          <option value="denied_boarding">Denied boarding (overbooked)</option>
+        </select>
+      </label>
+      <div class="row">
+        <label>Arrival delay (h) <input id="f-delay-h" type="number" min="0" max="72" value="0"></label>
+        <label>(min) <input id="f-delay-m" type="number" min="0" max="59" value="0"></label>
+        <label>Days of notice (if cancelled) <input id="f-notice" type="number" min="0" max="365" value="0"></label>
+      </div>
+      <label>Cause given by the airline <select id="f-cause"></select></label>
+      <label class="check"><input id="f-eu-carrier" type="checkbox"> The airline is licensed in the EU (needed for flights into the EU)</label>
+      <div class="row">
+        <label>Flight number <input id="f-number" maxlength="10" placeholder="AF1234"></label>
+        <label>Date <input id="f-date" type="date"></label>
+      </div>
+      <div class="actions"><button type="submit">Check my flight</button><button type="button" id="f-letter" class="ghost">Draft claim letter</button></div>
+    </form>
+
+    <form id="rail-form" class="card" aria-labelledby="rail-h">
+      <h2 id="rail-h">🚆 Train</h2>
+      <label>Operator
+        <select id="r-scheme">
+          <option value="sncf_g30">SNCF TGV INOUI / Intercités (G30)</option>
+          <option value="eu_rail">Other EU rail operator (EU 2021/782)</option>
+        </select>
+      </label>
+      <div class="row">
+        <label>Ticket price (€) <input id="r-price" type="number" min="0" step="0.01" required></label>
+        <label>Delay at destination (min) <input id="r-delay" type="number" min="0" max="2000" required></label>
+      </div>
+      <div class="row">
+        <label>Train number <input id="r-number" maxlength="10" placeholder="TGV 6601"></label>
+        <label>Date <input id="r-date" type="date"></label>
+      </div>
+      <div class="actions"><button type="submit">Check my train</button><button type="button" id="r-letter" class="ghost">Draft claim letter</button></div>
+    </form>
+  </section>
+
+  <section class="card" aria-live="polite">
+    <h2>Result</h2>
+    <div id="result"><p class="muted">Fill in a form or ask the assistant.</p></div>
+    <div id="letter-panel" hidden>
+      <h3>Your claim letter</h3>
+      <p class="muted">Check it, fill in the brackets, and send it to the airline or rail operator yourself.</p>
+      <textarea id="letter" rows="16"></textarea>
+      <div class="actions"><button type="button" id="letter-copy">Copy</button><button type="button" id="letter-clear" class="ghost">Clear</button></div>
+    </div>
+  </section>
+
+  <section id="assistant" class="assistant card" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask Fair Claim</h2>
+    <p>Describe your trip in your own words, in any language. The assistant checks it with the same rules as the forms above and can write your claim letter into the page.</p>
+    <p class="assistant-note">Your messages and this page's data go to the AI provider you choose in the settings below. Nothing is ever sent to an airline or rail operator.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+
+  <section class="card rules">
+    <h2>The rules we apply</h2>
+    <ul>
+      <li><strong>Flights (EU 261):</strong> €250 up to 1,500 km, €400 up to 3,500 km or any longer flight within the EU, €600 beyond. Owed for arrival 3 h+ late, cancellation with under 14 days' notice, or denied boarding, unless extraordinary circumstances (weather, air traffic control, security). <a href="https://eur-lex.europa.eu/eli/reg/2004/261/oj">Regulation text</a></li>
+      <li><strong>Trains in the EU (2021/782):</strong> 25% of the ticket from 60 min late, 50% from 120 min. <a href="https://eur-lex.europa.eu/eli/reg/2021/782/oj">Regulation text</a></li>
+      <li><strong>SNCF TGV INOUI / Intercités (G30):</strong> 25% from 30 min, 50% from 2 h, 75% from 3 h; claim within 90 days. <a href="https://www.sncf-voyageurs.com/fr/contactez-nous/en-cas-de-retard/tgv-inoui-intercites/">SNCF page</a></li>
+    </ul>
+    <p class="muted">Fair Claim is an information tool, not legal advice. It sends nothing on your behalf and stores nothing. If you use the assistant, your messages go to the AI provider you choose.</p>
+  </section>
+</main>
+<footer class="wrap muted">Fair Claim — an open agentic website. Agent network: <a href="agent-manifest.json">agent-manifest.json</a></footer>
+<script type="module" src="script.js"></script>
+<script type="module" src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+{
+  "brand": "Fair Claim Assistant",
+  "networks": [
+    {
+      "name": "fair_claim",
+      "front_man": "fair_claim_assistant",
+      "hocon": "./fair_claim.network.json",
+      "description": "Tell me what happened to your flight or train: I check what compensation the EU rules give you, explain why, and draft your claim letter.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "My flight from Lyon to Barcelona landed 3 hours 20 minutes late because of a technical problem. Am I owed anything?",
+        "My TGV INOUI ticket cost €89 and the train arrived 2 hours 10 minutes late. How much can I get back?",
+        "Air France cancelled my Paris to La Réunion flight and told me 5 days before. Write my claim letter.",
+        "What are the EU rules for compensation when a flight is delayed?",
+        "Can you send my claim to the airline for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. Other agent sites may call the shared reads."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "fair_claim",
+    "front_man": "fair_claim_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f5132"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "fair_claim",
+        "front_man": "fair_claim_assistant",
+        "aliases": [
+          "fair_claim",
+          "fair_claim_assistant"
+        ],
+        "url": "fair_claim"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_site_state",
+      "check_flight_claim",
+      "check_rail_claim",
+      "draft_claim_letter"
+    ]
+  }
+}
