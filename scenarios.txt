@@ -1,0 +1,11 @@
+# Each block is one conversation. Lines in a block are successive user messages.
+My flight from Lyon to Barcelona landed 3h20 late because of a technical problem. What can I get?
+Yes please, draft the letter. My name is Alex Martin, it was Vueling on 2 December 2026.
+
+Mon TGV INOUI Paris-Lyon avait 2h15 de retard, billet à 89 euros. Combien je peux récupérer ?
+
+Easyjet cancelled my Paris to Marrakesh flight 5 days before departure.
+
+My Frankfurt to New York flight was 3h40 late due to bad weather.
+
+My train from Milan to Zurich was 70 minutes late.
